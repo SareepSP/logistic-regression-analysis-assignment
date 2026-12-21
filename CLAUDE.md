@@ -57,4 +57,4 @@ Rscript -e 'rsconnect::writeManifest(".", appPrimaryDoc = "report.qmd", quarto =
 
 ## Submission targets (Publish step)
 - Public GitHub repo: https://github.com/SareepSP/logistic-regression-analysis-assignment (scripts, raw data, data docs). Named with a `logistic-` prefix (the brief says `regression-analysis-assignment`; the group chose this name).
-- Rendered Quarto document on Posit Connect, linking the GitHub repo.
+- Rendered Quarto document on Posit Connect Cloud: https://01a296dc-57f7-91a0-b675-fc1aa3c109a8.share.connect.posit.cloud (public). Auto-republishes on every push to main. The admin page (owner login) is https://connect.posit.cloud/mohdsharifbinmohdali/content/01a296dc-57f7-91a0-b675-fc1aa3c109a8

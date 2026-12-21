@@ -51,12 +51,12 @@ brief each piece satisfies.
   - `docs/04_interpretation.md`: final model, effects within each group, model comparison,
     practical significance, influence and remedial measures, assumptions verdict,
     limitations, conclusion
-- [ ] **Step 5 — Publish** (GitHub + Posit Connect)
+- [x] **Step 5 — Publish** (GitHub + Posit Connect)
   - [x] `report.qmd` written and rendered locally without errors (runs scripts 02–06)
   - [x] `manifest.json` for Posit Connect Cloud; `.gitignore` excludes course PDFs and build output
   - [x] Local git repo on `main`, initial commit
   - [x] Pushed to the public GitHub repo https://github.com/SareepSP/logistic-regression-analysis-assignment
-  - [ ] Publish on Posit Connect Cloud from GitHub; add the links to README and report
+  - [x] Published on Posit Connect Cloud from GitHub (auto-publish on push): https://01a296dc-57f7-91a0-b675-fc1aa3c109a8.share.connect.posit.cloud
 
 ## 3. Planned scripts
 

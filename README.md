@@ -13,7 +13,7 @@ See `IMPLEMENTATION.md` for the plan and `CLAUDE.md` for conventions.
 
 **GitHub repository:** https://github.com/SareepSP/logistic-regression-analysis-assignment
 
-**Rendered report (Posit Connect Cloud):** _link to be added after publishing_
+**Rendered report (Posit Connect Cloud):** https://01a296dc-57f7-91a0-b675-fc1aa3c109a8.share.connect.posit.cloud
 
 ## Main finding
 
