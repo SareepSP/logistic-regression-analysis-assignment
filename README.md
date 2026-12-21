@@ -11,6 +11,8 @@ See `IMPLEMENTATION.md` for the plan and `CLAUDE.md` for conventions.
 - Dr. Lailatul Nur binti Noor Azmi (24203200)
 - Dr. Nur Ainatun Nadrah binti Mizam (24203207)
 
+**GitHub repository:** https://github.com/SareepSP/logistic-regression-analysis-assignment
+
 **Rendered report (Posit Connect Cloud):** _link to be added after publishing_
 
 ## Main finding

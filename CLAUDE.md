@@ -56,5 +56,5 @@ Rscript -e 'rsconnect::writeManifest(".", appPrimaryDoc = "report.qmd", quarto =
 - Any package used only inside a script must be loaded with `library()` there, or the manifest misses it.
 
 ## Submission targets (Publish step)
-- Public GitHub repo named `regression-analysis-assignment` (scripts, raw data, data docs).
+- Public GitHub repo: https://github.com/SareepSP/logistic-regression-analysis-assignment (scripts, raw data, data docs). Named with a `logistic-` prefix (the brief says `regression-analysis-assignment`; the group chose this name).
 - Rendered Quarto document on Posit Connect, linking the GitHub repo.

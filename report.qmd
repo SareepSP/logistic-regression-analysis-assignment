@@ -45,7 +45,7 @@ kbl <- function(x, digits = 3, ...) kable(x, digits = digits, ...)
 | 3 | Dr. Lailatul Nur binti Noor Azmi | 24203200 |
 | 4 | Dr. Nur Ainatun Nadrah binti Mizam | 24203207 |
 
-**Code and data:** GitHub repository <https://github.com/GITHUB_USERNAME/regression-analysis-assignment>
+**Code and data:** GitHub repository <https://github.com/SareepSP/logistic-regression-analysis-assignment>
 
 # Introduction and analysis framework
 

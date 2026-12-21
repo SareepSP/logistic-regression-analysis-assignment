@@ -52,6 +52,11 @@ brief each piece satisfies.
     practical significance, influence and remedial measures, assumptions verdict,
     limitations, conclusion
 - [ ] **Step 5 — Publish** (GitHub + Posit Connect)
+  - [x] `report.qmd` written and rendered locally without errors (runs scripts 02–06)
+  - [x] `manifest.json` for Posit Connect Cloud; `.gitignore` excludes course PDFs and build output
+  - [x] Local git repo on `main`, initial commit
+  - [x] Pushed to the public GitHub repo https://github.com/SareepSP/logistic-regression-analysis-assignment
+  - [ ] Publish on Posit Connect Cloud from GitHub; add the links to README and report
 
 ## 3. Planned scripts
 
