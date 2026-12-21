@@ -1,0 +1,18 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Quarto build output (Posit Connect renders report.qmd itself)
+report.html
+report_files/
+*_files/
+*_cache/
+/.quarto/
+
+# rsconnect deployment records (local only)
+rsconnect/
+
+# Course PDFs are copyrighted material and are not redistributed
+*.pdf

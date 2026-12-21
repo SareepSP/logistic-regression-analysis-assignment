@@ -1,0 +1,5 @@
+variable,level,n,percent
+depression,not depressed,281,70.2
+depression,depressed,119,29.8
+obesity,not obese,286,71.5
+obesity,obese,114,28.5

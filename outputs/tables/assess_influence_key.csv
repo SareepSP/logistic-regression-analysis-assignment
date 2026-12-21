@@ -1,0 +1,14 @@
+id,.fitted,.std.resid,.hat,.cooksd,pearson,depression,years_working,phys_activity,obesity,dfb_X.Intercept.,dfb_years_working,dfb_phys_activity,dfb_obesityobese,dfb_phys_activity.obesityobese,max_abs_dfbeta,flag_resid,flag_leverage,flag_cooks,flag_dfbetas,n_flags,dfbeta_most_affected,flagged_in_explore
+42,0.0634,2.3623,0.0112,0.034,3.8446,depressed,1.5,9.8,not obese,-0.1056,-0.1674,0.3245,0.1804,-0.2347,0.3245,TRUE,FALSE,TRUE,TRUE,3,dfb_phys_activity,TRUE
+57,0.065,2.3516,0.0111,0.0328,3.7942,depressed,0.8,9.6,not obese,-0.0881,-0.179,0.3086,0.1727,-0.2264,0.3086,TRUE,FALSE,TRUE,TRUE,3,dfb_phys_activity,TRUE
+179,0.374,1.4491,0.0632,0.0241,1.2939,depressed,0.3,9.9,obese,0.0609,-0.0961,-0.0138,-0.1715,0.2311,0.2311,FALSE,TRUE,TRUE,TRUE,3,dfb_phys_activity.obesityobese,TRUE
+189,0.1103,2.1129,0.0122,0.0203,2.8406,depressed,16.8,9.1,not obese,-0.1932,0.0389,0.2916,0.1349,-0.1803,0.2916,TRUE,FALSE,TRUE,TRUE,3,dfb_phys_activity,TRUE
+100,0.5464,-1.2976,0.061,0.0167,-1.0975,not depressed,39.2,0.4,obese,0.0951,-0.15,-0.0215,-0.1839,0.1595,0.1839,FALSE,TRUE,TRUE,TRUE,3,dfb_obesityobese,TRUE
+287,0.1051,2.1325,0.0093,0.0161,2.9179,depressed,9.3,8.4,not obese,-0.0929,-0.0683,0.2316,0.1141,-0.1592,0.2316,TRUE,FALSE,TRUE,TRUE,3,dfb_phys_activity,FALSE
+108,0.1165,2.0835,0.0093,0.0144,2.7543,depressed,1.2,6.9,not obese,0.0546,-0.1889,0.115,0.0624,-0.1041,0.1889,TRUE,FALSE,TRUE,TRUE,3,dfb_years_working,FALSE
+114,0.1205,2.0664,0.0088,0.0131,2.702,depressed,12.2,8.1,not obese,-0.0999,-0.0317,0.2134,0.0991,-0.1417,0.2134,TRUE,FALSE,TRUE,TRUE,3,dfb_phys_activity,FALSE
+355,0.1247,2.0488,0.0082,0.0117,2.6489,depressed,3.9,6.9,not obese,0.0316,-0.1515,0.1189,0.06,-0.1005,0.1515,TRUE,FALSE,TRUE,TRUE,3,dfb_years_working,FALSE
+194,0.3965,1.3845,0.0348,0.0114,1.2337,depressed,17.3,1,obese,0.0224,-0.0353,-0.0051,0.1841,-0.1595,0.1841,FALSE,TRUE,TRUE,TRUE,3,dfb_obesityobese,FALSE
+398,0.4251,1.3334,0.0377,0.011,1.1629,depressed,21.7,0.8,obese,-0.002,0.0031,4e-4,0.1815,-0.1579,0.1815,FALSE,TRUE,TRUE,TRUE,3,dfb_obesityobese,FALSE
+200,0.1487,1.9608,0.0088,0.0102,2.3923,depressed,17.4,7.7,not obese,-0.1186,0.032,0.1908,0.0782,-0.1169,0.1908,FALSE,FALSE,TRUE,TRUE,2,dfb_phys_activity,FALSE
+91,0.5445,-1.2793,0.0389,0.0101,-1.0934,not depressed,27.7,7.7,obese,0.0799,-0.126,-0.0181,0.0781,-0.1254,0.126,FALSE,TRUE,TRUE,TRUE,3,dfb_years_working,FALSE

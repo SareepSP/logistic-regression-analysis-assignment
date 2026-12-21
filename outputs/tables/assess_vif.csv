@@ -1,0 +1,8 @@
+model,term,vif
+Model 1,years_working,1.0558065103409646
+Model 1,phys_activity,1.060658884875081
+Model 1,obesity,1.0063347632706734
+Model 2 (PA centred),years_working,1.0660504706108966
+Model 2 (PA centred),pa_c,1.7100797787205368
+Model 2 (PA centred),obesity,1.033167043112819
+Model 2 (PA centred),pa_c:obesity,1.7145675899593464

@@ -1,0 +1,5 @@
+observed,predicted,n
+not depressed,depressed,9
+depressed,depressed,13
+not depressed,not depressed,272
+depressed,not depressed,106

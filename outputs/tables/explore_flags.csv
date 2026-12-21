@@ -1,0 +1,10 @@
+id,depression,years_working,phys_activity,obesity,years_iqr_outlier,pa_iqr_outlier,pa_iqr_outlier_in_group,active_nonobese_depressed,inactive_obese_not_depressed,extreme_pa_in_obese,boundary_value
+20,not depressed,0.9,5.9,not obese,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+42,depressed,1.5,9.8,not obese,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,TRUE
+57,depressed,0.8,9.6,not obese,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,TRUE
+100,not depressed,39.2,0.4,obese,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,TRUE
+170,not depressed,20.5,9.7,not obese,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+179,depressed,0.3,9.9,obese,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,TRUE
+189,depressed,16.8,9.1,not obese,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE
+324,not depressed,6.8,9.1,obese,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE
+357,not depressed,5.1,9,obese,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE

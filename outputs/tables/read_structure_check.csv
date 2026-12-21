@@ -1,0 +1,6 @@
+variable,class,n_missing,n_unique,min,max
+id,integer,0,400,1,400
+depression,numeric,0,2,0,1
+years_working,numeric,0,224,0.3,39.2
+phys_activity,numeric,0,91,0.4,9.9
+obesity,numeric,0,2,0,1

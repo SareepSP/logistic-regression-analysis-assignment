@@ -1,0 +1,9 @@
+variable,group,n,mean,sd,median,iqr,grouping
+phys_activity,not depressed,281,5.27,2.07,5.2,2.9,not depressed
+phys_activity,depressed,119,4.54,2.09,4.5,2.8,depressed
+years_working,not depressed,281,15.31,7.55,14.4,11.3,not depressed
+years_working,depressed,119,17.51,8.55,18.9,12.1,depressed
+phys_activity,not obese,286,5.2,2.06,5.1,2.87,not obese
+phys_activity,obese,114,4.67,2.16,4.6,3.08,obese
+years_working,not obese,286,15.84,7.73,15.45,12,not obese
+years_working,obese,114,16.28,8.38,15.8,12.37,obese
