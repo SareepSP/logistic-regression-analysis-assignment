@@ -4711,7 +4711,7 @@
       "checksum": "e7db3edd0341a04b85b25026d9459727"
     },
     "report.qmd": {
-      "checksum": "56f2c8fc152a81f561f85dc11be32bef"
+      "checksum": "5cae632c5969c4268bc4bd4257251bfc"
     },
     "scripts/01_generate_data.R": {
       "checksum": "5507a84e562ab1493c7e70c87f285ee9"
@@ -4723,13 +4723,13 @@
       "checksum": "0601e3551903dc624e503a4c828e3d34"
     },
     "scripts/04_models.R": {
-      "checksum": "199f8813b8ea0d196bfdebe4ab6736a5"
+      "checksum": "9fe8bff42ccbee9666a0cd2c800efa64"
     },
     "scripts/05_assess.R": {
-      "checksum": "f8804f7a7c21b42777e01c61df6190f5"
+      "checksum": "ec46893100dbcb65e3fd34fb6bd9cf03"
     },
     "scripts/06_present.R": {
-      "checksum": "94415cd58d3d9e6a12473107c6d91c05"
+      "checksum": "dd2851460cc2427f3f5931858e652053"
     }
   },
   "users": null
