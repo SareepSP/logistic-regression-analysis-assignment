@@ -24,7 +24,7 @@ n <- 400
 # -----------------------------------------------------------------------------
 b0       <-  0.20   # intercept: tuned so that ~30% are depressed
 b_years  <-  0.04   # per year worked           -> OR 1.04 (1.49 per 10 years)
-b_pa     <- -0.40   # per PA point, NOT obese   -> OR 0.67 (protective)
+b_pa     <- -0.40   # per PA point, NOT obese   -> OR 0.67 (assumed inverse association)
 b_obese  <- -0.80   # obese vs not obese at PA = 0 (extrapolation, see README)
 b_int    <-  0.37   # PA x obese                -> PA slope in obese = -0.03
 

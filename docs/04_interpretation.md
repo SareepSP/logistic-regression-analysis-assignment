@@ -12,11 +12,12 @@ Script: `scripts/06_present.R`. Numbers come from `docs/03_results.md` and the
                        + 0.278·(phys_activity × obese)
 
 Reasons:
-1. **The interaction is real and stable.** LR test vs Model 1: χ² = 5.89, df = 1,
+1. **The interaction is statistically supported and stable.** LR test vs Model 1: χ² = 5.89, df = 1,
    p = 0.015. AIC falls from 470.7 to 466.8. The interaction stays significant in every
    sensitivity fit (p = 0.011 and p < 0.001).
-2. **The model fits adequately.** Hosmer–Lemeshow p = 0.40. There is no important
-   non-linearity or collinearity once the influential points are taken into account (4.5).
+2. **The model fits adequately.** Hosmer–Lemeshow p = 0.40. There is no
+   problematic collinearity. A borderline non-linearity in years working and a years × PA signal
+   are weaker without the influential points (4.5) and are reported, not modelled.
 3. **No observation was dropped.** The influential points are valid, in-range values with
    no evidence of data error, so they stay in the main analysis. The sensitivity fit shows
    how much they matter.
@@ -35,14 +36,17 @@ Reader-facing outputs:
 
 ## 4.2 Main effects and the interaction
 
+All results are **associations** (cross-sectional design). "Effect" is used only in its
+statistical sense (a model term), not to mean cause.
+
 Because Model 2 contains an interaction, its "main effect" coefficients are **conditional**,
 so they are interpreted through the effects within each group (Table 3).
 
 **Physical activity**
-- **Not obese:** each 1-point increase in activity score lowers the odds of depression by
-  about 21% (adjusted OR 0.79, 95% CI 0.69–0.92, p = 0.002), adjusting for years working.
-- **Obese:** activity shows no association with depression (OR 1.05, 95% CI 0.88–1.25,
-  p = 0.62). The CI rules out a protective effect as large as in the non-obese group.
+- **Not obese:** each 1-point higher activity score is associated with about 21% lower odds of
+  depression (adjusted OR 0.79, 95% CI 0.69–0.92, p = 0.002), adjusting for years working.
+- **Obese:** there is no evidence of an association with depression (OR 1.05, 95% CI 0.88–1.25,
+  p = 0.62). The CI excludes an OR as low as the non-obese estimate (0.79).
 
 **Obesity**
 How much obesity matters depends on activity level:
@@ -57,11 +61,11 @@ nobody has that score, so it is **not** interpreted on its own.
 
 **Interaction term**
 The ratio of ORs is 1.32 (95% CI 1.05–1.66). Each extra point of activity multiplies the obese
-vs non-obese OR by 1.32. In other words, the protective slope of activity is flattened in obese
+vs non-obese OR by 1.32. In other words, the inverse association seen in non-obese people is not seen in obese
 people (b = −0.233 + 0.278 = +0.045).
 
 **Years working**
-Each additional 10 years of work raises the odds of depression by 34% (OR 1.34, 95% CI
+Each additional 10 years of work is associated with 34% higher odds of depression (OR 1.34, 95% CI
 1.00–1.79, p = 0.052). The evidence is borderline in the full data. It becomes clearer
 (OR 1.46, p = 0.014) once the most influential points are removed (4.5).
 
@@ -82,10 +86,11 @@ Each additional 10 years of work raises the odds of depression by 34% (OR 1.34, 
 | AUC | 0.664 | 0.677 |
 
 Model 1 is **not wrong on average, but it is misleading**:
-- **It averages two different slopes.** Its single PA OR of 0.88 understates the benefit
-  for non-obese people (0.79) and overstates it for obese people (1.05).
-- **It gives one constant OR for obesity**, whereas the true contrast grows with activity
-  level (`present_model1_vs_model2.png`).
+- **It averages two different slopes.** Its single PA OR of 0.88 understates the inverse
+  association in non-obese people (0.79) and suggests one in obese people that Model 2 does not
+  support (1.05).
+- **It gives one constant OR for obesity**, whereas the Model 2 contrast is larger at higher
+  activity levels (`present_model1_vs_model2.png`).
 
 The gain in model fit is modest (ΔAIC = 3.9), but the substantive conclusions differ, which is
 why Model 2 is preferred.
@@ -100,15 +105,14 @@ Predicted probability of depression, with years working fixed at the mean (16 ye
 | 5 (average) | 23.9% | 43.0% | +19.1 |
 | 8 (high) | 13.5% | 46.3% | +32.8 |
 
-- **Non-obese people:** going from low to high activity (2 → 8) is linked to an absolute fall of
-  about **25 percentage points** in the probability of depression (39% → 14%), a public-health
-  meaningful difference.
-- **Obese people:** the same rise in activity brings no benefit (40% → 46%, not significant).
-  Promoting activity alone would therefore not be expected to lower depression risk in this
-  group. Other drivers (for example weight stigma, body image, comorbidity) may need to be
-  addressed too. These are hypotheses for further study; the data do not show them.
-- **Years working:** at average activity in a non-obese person, risk rises from 19% after
-  5 years to 35% after 35 years.
+- **Non-obese people:** the predicted probability of depression is 39% at low activity (2) and 14% at
+  high activity (8), an absolute difference of about **25 percentage points**, which would matter for public health.
+- **Obese people:** the corresponding probabilities are 40% and 46% (no evidence of a difference).
+- **What this does not show:** whether increasing activity would change depression in either
+  group. That needs longitudinal or intervention studies. Other factors in obese people (for
+  example weight stigma, body image, comorbidity) were not measured.
+- **Years working:** at average activity in a non-obese person, the predicted probability is 19% at
+  5 years and 35% at 35 years.
 - **Explained variation is small** (Nagelkerke R² = 0.10; AUC = 0.68). The model is useful for
   describing **associations**, not for **screening** individuals. At the 0.5 cut-off it finds only
   11% of depressed people. Even the best (Youden) cut-off of 0.26 reaches only 80% sensitivity
@@ -121,7 +125,7 @@ Predicted probability of depression, with years working fixed at the mean (16 ye
   - 42, 57, 189: very active, non-obese, yet depressed. They pull the PA slope towards zero.
   - 179: the most active obese person, depressed. Highest leverage (0.063); pulls the interaction.
   - 100: obese, almost inactive and near retirement, not depressed. High leverage on the obesity term.
-- **No DFBETAS exceeded 1**, so no single point reverses or removes any effect.
+- **No DFBETAS exceeded 1**, so no single point moves any coefficient by more than one standard error.
 
 ### Sensitivity fit (Table 6; `present_forest_sensitivity.png`)
 
@@ -137,18 +141,28 @@ Predicted probability of depression, with years working fixed at the mean (16 ye
 
 ### What it means
 - **The conclusions are robust.** Direction, significance and the shape of the interaction are
-  the same in every fit. The influential points make the effects **weaker**: they push every
-  estimate towards the null, so they do not create the effects.
+  the same in every fit. The influential points make the associations **weaker**: they push the
+  main estimates towards the null, so they do not create the associations.
 - **The "without top 5" fit is the principled sensitivity analysis.** Those 5 rows were already
   suspicious in Explore, before any model was fitted. Removing them changes the PA and years
   coefficients by about 30% and the interaction by 12%.
 - **The "without 13" fit is shown only as an upper bound and is not adopted.** Removing all
   poorly fitted points always makes a model look better, so its larger ORs (for example 12.7)
   overstate the truth.
-- **Two Assess concerns were artefacts.** Without the top 5 points, the years × PA interaction
-  (p = 0.007 → 0.054 → 0.37) and the non-linearity in years working (Box–Tidwell p = 0.028 →
-  0.13 → 0.22) are no longer significant. They were driven by the same few influential
-  observations, not by real structure, so neither term is added to the model.
+- **Two Assess concerns became weaker, but did not vanish** (`present_recheck_assess_concerns.csv`):
+
+  | Added term | Full data | Without top 5 | Without 13 |
+  |---|---|---|---|
+  | Years × PA: b (SE), LR p | −0.018 (0.007), 0.007 | −0.015 (0.008), 0.054 | −0.008 (0.008), 0.37 |
+  | Years, Box–Tidwell: b (SE), LR p | 0.099 (0.045), 0.028 | 0.077 (0.051), 0.13 | 0.068 (0.055), 0.22 |
+
+  - Without the top 5, the years × PA coefficient shrinks by only about 18% and its SE rises. The
+    result is **weaker and borderline**. The influential points explain part of it, not all.
+  - Neither term was pre-specified. Both came from checking many candidate terms, so they are
+    exploratory findings to test in new data and are not added to the model.
+  - The main result does not depend on this: with years × PA included, the PA × obesity
+    interaction remains (b = 0.29, p = 0.012 in the full data).
+  - The simulated true model has no years × PA term. With real data this could not be known.
 
 ### Suggested remedial measures
 1. **Check the source records** for ids 42, 57, 100, 179 and 189 (data entry, questionnaire
@@ -172,10 +186,10 @@ Predicted probability of depression, with years working fixed at the mean (16 ye
 |---|---|---|
 | A1 binary outcome | Met | – |
 | A2 independence | Met by design | – |
-| A3 linearity in the logit | PA linear in both groups (GAM edf = 1.0). Years: borderline in the full data, not significant once influential points are removed | Kept linear. Spline suggested for future work |
+| A3 linearity in the logit | PA linear in both groups (GAM edf = 1.0). Years: borderline in the full data (p = 0.029), weaker without the top 5 points (p = 0.13) | Kept linear. Spline suggested for future work |
 | A4 multicollinearity | No problem (VIF ≤ 1.7 with centred PA). High uncentred VIF is structural | Centred PA reported for VIF; coefficients unchanged |
 | A5 sample size | EPV ≈ 30, converged | – |
-| A6 omitted terms | Quadratics and years × obesity not needed. Years × PA disappears without influential points | Not added |
+| A6 omitted terms | Quadratics and years × obesity not needed. Years × PA: p = 0.007 in the full data, weaker and borderline without the top 5 (p = 0.054) | Not added (not pre-specified); reported as exploratory |
 | A7 influence | 5 influential but valid points; no \|DFBETAS\| > 1; conclusions unchanged without them | Sensitivity fit reported |
 
 ## 4.7 Model vs the known truth (simulated data only)
@@ -186,8 +200,8 @@ Because the data were simulated, the estimates can be compared with the true coe
   people (true −0.40; estimate −0.23, CI −0.38 to −0.09). It is pulled towards zero by the
   planted points.
 - **Without the top 5 points:** **all five** true values lie inside the 95% CIs.
-- **Lesson:** a handful of unusual observations (5 out of 400, 1.25%) can noticeably weaken real
-  effects. This is why the Assess step and the sensitivity fit matter.
+- **Lesson:** a handful of unusual observations (5 out of 400, 1.25%) can noticeably weaken estimated
+  associations. This is why the Assess step and the sensitivity fit matter.
 
 ## 4.8 Limitations
 
@@ -202,9 +216,9 @@ Because the data were simulated, the estimates can be compared with the true coe
 ## 4.9 Conclusion (answer to the research question)
 
 Among working adults, higher physical activity was associated with lower odds of depression
-only in non-obese people (OR 0.79 per point). In obese people there was no association
-(OR 1.05). Obesity therefore modified the effect of physical activity (interaction p = 0.015),
-and the excess odds of depression linked to obesity grew with activity level: from no
-difference at low activity to more than a fivefold difference at high activity. Longer working
+only in non-obese people (OR 0.79 per point). In obese people there was no evidence of an
+association (OR 1.05). Obesity therefore modified the association between physical activity and
+depression (interaction p = 0.015), and the excess odds of depression linked to obesity were
+larger at higher activity levels: from almost no difference at low activity to more than a fivefold difference at high activity. Longer working
 life showed a modest, borderline association with depression (OR 1.34 per 10 years). These
 conclusions held when the influential observations were removed.

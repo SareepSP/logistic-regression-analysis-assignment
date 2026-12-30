@@ -7,6 +7,7 @@ author:
   - Dr. Lailatul Nur binti Noor Azmi
   - Dr. Nur Ainatun Nadrah binti Mizam
 date: 2026-12-21
+date-modified: 2026-12-30
 format:
   html:
     theme: cosmo
@@ -51,6 +52,29 @@ kbl <- function(x, digits = 3, ...) kable(x, digits = digits, ...)
 
 # Introduction and analysis framework
 
+## Background
+
+Prospective studies link physical activity with a lower risk of depression. In a meta-analysis
+of 49 cohorts, people with high activity levels had lower odds of developing depression than
+those with low levels (adjusted OR 0.83, 95% CI 0.79–0.88) [1]. A dose–response meta-analysis
+found a 25% lower risk among adults who met the recommended activity volume, compared with
+those reporting no activity, and most of the difference was seen at the lower activity volumes [2].
+
+Obesity is also linked with depression, and in both directions. In a meta-analysis of
+longitudinal studies, obesity at baseline was associated with later depression (unadjusted
+OR 1.55, 95% CI 1.22–1.98), and depression was associated with later obesity (OR 1.58, 95% CI
+1.33–1.87) [3]. Among working conditions, job strain, low decision latitude and bullying have
+the strongest evidence for an association with later depressive symptoms, while the evidence
+for long working hours is limited [4]. These studies concern the *conditions* of work. They do
+not directly support an association with the *number of years* worked, which is studied here.
+
+Whether obesity modifies the activity–depression association is less clear. A cross-sectional
+analysis of US adults (NHANES 2011–2014) found that BMI did **not** moderate the association [5],
+and the cohort meta-analysis identified no moderators [1]. The interaction in this report is
+therefore a feature built into the simulated data, as the assignment requires an interaction
+term. It is not an established finding, and the simulated coefficients were not taken from
+these studies.
+
 ## Research question
 
 > Among working adults, is physical activity associated with depression, and does this
@@ -85,7 +109,7 @@ sit inside it:
 | RREAAAPP | Modelling step | Report section |
 |---|---|---|
 | Reason | – | 1 |
-| Read | – | 2 (Part A), 3.1 |
+| Read | – | 2.2 (Part A) |
 | Explore | – | 3 (Part B) |
 | Assume | – | 4.1 |
 | Apply | Step 1 univariable analysis · Step 2 variable selection · Step 4 interaction | 4 (Part C) |
@@ -95,7 +119,8 @@ sit inside it:
 
 The analysis is split into numbered R scripts (`scripts/`). Each section below **runs the
 script** and shows its code (click *Show code*), so this document reproduces every result
-from the raw data.
+from the raw data. The analysis used R [6] with the tidyverse [7] and gtsummary [8] packages,
+following the workflow of the course practicals [9].
 
 # Part A: Data generation
 
@@ -113,9 +138,9 @@ $$
 |---|---|---|---|
 | Intercept | 0.20 | – | Tuned so about 30% are depressed |
 | Years working | 0.04 | 1.04 per year (1.49 per 10 years) | Cumulative work stress |
-| Physical activity (not obese) | −0.40 | 0.67 per point | Exercise is protective |
+| Physical activity (not obese) | −0.40 | 0.67 per point | Assumed inverse association with depression |
 | Obese (at PA = 0) | −0.80 | 0.45 | Conditional on PA = 0; only meaningful together with β₄ |
-| PA × obese | +0.37 | 1.45 | Protective effect of PA almost vanishes in obese people (slope −0.03) |
+| PA × obese | +0.37 | 1.45 | Assumed: almost no PA–depression association in obese people (slope −0.03) |
 
 **Covariates.**
 
@@ -250,9 +275,11 @@ the full range of activity.
 p_obs
 ```
 
-In non-obese people the % depressed falls steadily as activity rises (44% → 14–17%). In obese
-people it stays at about 40–49%. This first, descriptive sign of effect modification
-motivates Model 2.
+In non-obese people the % depressed is lower in the more active groups: 44% in the least active
+group and 14–17% in the two most active. In obese people it is about 39–49% up to a score of 8.
+The most active obese group (score above 8) is an exception, at 28.6%, but this is only 2 of 7
+people (exact 95% CI 4–71%), so little can be read into it. This first, descriptive sign of
+effect modification motivates Model 2.
 
 :::
 
@@ -288,7 +315,9 @@ flags |>
   kbl()
 ```
 
-No value was an outlier by the 1.5 × IQR rule. Nine observations had unusual combinations,
+Applied to the **whole sample**, the 1.5 × IQR rule flagged no outliers in either continuous
+variable. Applied within depression groups, as in the box plots, it flags one: id 100 (39.2 years
+working, not depressed). This person is already in the table above. Nine observations had unusual combinations,
 such as very active non-obese people who were depressed. Following the framework, they were
 **flagged only** and followed up in Part D.
 
@@ -297,7 +326,7 @@ such as very active non-obese people who were depressed. Following the framework
 ## Assumptions required by the method
 
 The outcome is modelled as $Y_i \mid x_i \sim \text{Bernoulli}(\pi_i)$ with a logit link,
-estimated by maximum likelihood. Logistic regression needs:
+estimated by maximum likelihood. Logistic regression needs [10]:
 
 - a binary outcome;
 - independent observations;
@@ -317,7 +346,8 @@ checked in Part D.
 #| code-summary: "Show scripts/04_models.R"
 ```
 
-There are 119 events across 4 model parameters, so events per variable ≈ 30 (≥ 10). Both
+There are 119 events across 4 model parameters, so events per variable ≈ 30, above the
+usual minimum of 10 [11]. Both
 models converged.
 
 ## Simple logistic regression (Modelling Step 1)
@@ -328,7 +358,7 @@ models converged.
 tbl_uv |> gtsummary::as_gt()
 ```
 
-All three covariates passed the univariable screen (p < 0.25), and all are required by the
+All three covariates passed the univariable screen (p < 0.25) [10], and all are required by the
 brief, so all entered the multiple model (Step 2, *enter* method).
 
 ## Model 1 and Model 2 (Modelling Steps 2 and 4)
@@ -404,7 +434,8 @@ kbl(gam_tab)
 - **Physical activity** is linear in the logit in both obesity groups (GAM edf = 1.00;
   Box–Tidwell p = 0.98).
 - **Years working** shows a borderline departure (Box–Tidwell p = 0.029; joint test p = 0.09;
-  GAM edf = 2.3, p = 0.09). Section 6.3 shows this disappears once influential points are removed.
+  GAM edf = 2.3, p = 0.09). Section 6.4 shows that this signal is weaker, and no longer
+  significant, once the most influential points are removed.
 
 ## Independence
 
@@ -481,7 +512,7 @@ kbl(as.data.frame.matrix(class_tab))
 
 :::
 
-The Hosmer–Lemeshow test shows no lack of fit (p = 0.40), and calibration is acceptable.
+The Hosmer–Lemeshow test [10] shows no evidence of lack of fit (p = 0.40), and calibration is acceptable.
 Discrimination is modest (AUC = 0.68), and sensitivity at the 0.5 cut-off is low (11%)
 because no one is predicted above 0.55.
 
@@ -562,18 +593,22 @@ p_m1m2
 
 ## Interpretation
 
+The data represent a cross-sectional design, so all results below are **associations**. The word
+"effect" is used only in its statistical sense (a model term), not to mean cause.
+
 **Main effects and interaction**
 
-- **Physical activity, non-obese:** each 1-point increase lowers the odds of depression by
-  about 21% (adjusted OR 0.79, 95% CI 0.69–0.92, p = 0.002).
-- **Physical activity, obese:** there is no association (OR 1.05, 95% CI 0.88–1.25, p = 0.62).
-- **Interaction:** the ratio of ORs is 1.32 (95% CI 1.05–1.66, p = 0.016). Obesity removes
-  the protective slope of activity.
-- **Obesity:** its effect grows with activity level. The OR is 1.04 at PA = 2 (no
-  difference), 2.40 at PA = 5 (95% CI 1.50–3.85) and 5.52 at PA = 8 (95% CI 2.29–13.3).
-  The Model 2 coefficient for obesity alone (OR 0.60) is the effect at PA = 0, which hardly
+- **Physical activity, non-obese:** each 1-point higher score is associated with about 21% lower
+  odds of depression (adjusted OR 0.79, 95% CI 0.69–0.92, p = 0.002).
+- **Physical activity, obese:** there is no evidence of an association (OR 1.05, 95% CI
+  0.88–1.25, p = 0.62).
+- **Interaction:** the ratio of ORs is 1.32 (95% CI 1.05–1.66, p = 0.016). The inverse
+  association between activity and depression seen in non-obese people is not seen in obese people.
+- **Obesity:** its association with depression is stronger at higher activity levels. The OR is
+  1.04 at PA = 2 (95% CI 0.49–2.24), 2.40 at PA = 5 (95% CI 1.50–3.85) and 5.52 at PA = 8 (95% CI 2.29–13.3).
+  The Model 2 coefficient for obesity alone (OR 0.60) is the contrast at PA = 0, which hardly
   anyone has, so it is not interpreted.
-- **Years working:** each 10 years raises the odds by 34% (OR 1.34, 95% CI 1.00–1.79,
+- **Years working:** each additional 10 years is associated with 34% higher odds (OR 1.34, 95% CI 1.00–1.79,
   p = 0.052). This is borderline in the full data.
 
 **Hypotheses.** H2, H3 and H4 were rejected. H1 was not rejected at α = 0.05 (p = 0.068 in
@@ -582,21 +617,22 @@ Model 1), although its direction was consistent with the expectation.
 **Comparison of models with and without the interaction.** Model 1 reports a single PA OR of
 0.88 and a single obesity OR of 2.20. These average over two different groups:
 
-- they understate the benefit of activity for non-obese people;
-- they overstate it for obese people;
-- they hide the fact that the obesity effect depends on activity level.
+- the PA OR understates the inverse association in non-obese people;
+- it suggests an inverse association in obese people that Model 2 does not support;
+- the obesity OR hides the fact that the obesity–depression association varies with activity level.
 
 Model 2 has a lower AIC (466.8 vs 470.7), a higher Nagelkerke R² (0.10 vs 0.08) and a
 significant LR test. It also changes the substantive conclusion, so it is preferred.
 
 **Practical significance.** With years working at its mean:
 
-- **Non-obese:** going from an activity score of 2 to 8 lowers the predicted probability of
-  depression from 39% to 14%, an absolute fall of about 25 percentage points.
-- **Obese:** the same change gives no benefit (40% → 46%).
-- **Implication:** promoting physical activity alone may not reduce depression among obese
-  workers. Other drivers (for example weight stigma, body image, comorbidity) are plausible
-  targets, but this needs further research.
+- **Non-obese:** the predicted probability of depression is 39% at an activity score of 2 and
+  14% at a score of 8, an absolute difference of about 25 percentage points.
+- **Obese:** the corresponding probabilities are 40% and 46%, with no evidence of a difference.
+- **Implication:** these data cannot show whether increasing activity would change depression in
+  either group. That needs longitudinal or intervention studies. Other factors linked to
+  depression in obese workers (for example weight stigma, body image, comorbidity) were not
+  measured and also need study.
 - **Prediction:** the model's ability to separate depressed from non-depressed people is
   modest (AUC 0.68). It is suited to describing associations, not to screening individuals.
 
@@ -616,18 +652,26 @@ p_forest
 
 ```{r}
 #| label: tbl-recheck
-#| tbl-cap: "Re-check of Part D concerns after removing influential points (p-values)"
+#| tbl-cap: "Re-check of Part D concerns after removing influential points: coefficient (b), standard error (SE) and likelihood-ratio p-value of each added term, and the Hosmer–Lemeshow p-value (hl_p)"
 kbl(recheck)
 ```
 
 - **The conclusions are robust.** The direction, significance and shape of the interaction are
   unchanged when the influential points are removed (interaction p = 0.015 → 0.011).
-- **The influential points weaken the effects.** They pull the estimates towards the null
+- **The influential points weaken the estimated associations.** They pull the estimates towards the null
   (for example, the PA OR in non-obese people goes from 0.79 to 0.74). They do not create the
-  effects.
-- **Two Part D concerns were artefacts.** Without the top 5 points, the years × PA interaction
-  (p = 0.007 → 0.054) and the non-linearity in years working (p = 0.028 → 0.13) are no longer
-  significant. They were driven by the same few observations, so neither term was added.
+  associations.
+- **The years × PA interaction becomes weaker and borderline.** Without the top 5 points its
+  coefficient shrinks only modestly, from −0.018 to −0.015, while its standard error rises
+  (p = 0.007 → 0.054). The influential points explain part of this signal, not all of it.
+- **The non-linearity in years working is also weaker.** Its Box–Tidwell coefficient falls from
+  0.099 to 0.077 (p = 0.028 → 0.13).
+- **Neither term was added.** Both were found by checking many candidate terms after the model
+  was fitted, not specified in advance, so they are reported as exploratory findings to test in
+  new data. The main result does not depend on this choice: with years × PA in the model, the
+  PA × obesity interaction remains (b = 0.29, p = 0.012, full data). Because these data are
+  simulated, we also know that the true model has no years × PA term. With real data this could
+  not be known.
 - **Which fit counts as the sensitivity analysis.** The "without 13" fit is shown only as an
   upper bound. Removing every poorly fitted point always inflates the associations. The
   principled sensitivity analysis is the "without top 5" fit, because those points were
@@ -656,16 +700,17 @@ people. That estimate is attenuated by the planted observations (true −0.40; e
 
 **Without the top 5 influential points.** All five true values lie inside their CIs.
 
-**Lesson.** Five unusual observations out of 400 can noticeably weaken real effects. This is
+**Lesson.** Five unusual observations out of 400 can noticeably weaken estimated associations. This is
 why the Assess step and a sensitivity fit are part of the workflow.
 
 ## Assumption violations: summary
 
 | Assumption | Finding | Action |
 |---|---|---|
-| Linearity in the logit | PA linear. Years working borderline, resolved without influential points | Kept linear; spline suggested for future work |
+| Linearity in the logit | PA linear. Years working borderline (p = 0.029); weaker without the top 5 points (p = 0.13) | Kept linear; spline suggested for future work |
 | Independence | Met by design | – |
 | Multicollinearity | Absent (VIF ≤ 1.7 after centring) | – |
+| Omitted terms | Years × PA significant in the full data (p = 0.007); weaker and borderline without the top 5 points (p = 0.054) | Not added (not pre-specified); reported as exploratory |
 | Influential points | 5 influential but valid observations; conclusions unchanged | Sensitivity fit reported |
 
 ## Limitations
@@ -674,6 +719,7 @@ why the Assess step and a sensitivity fit are part of the workflow.
   reverse causation is possible.
 - **Confounding:** only three covariates were measured, so residual confounding (age, sex,
   income, comorbidity) is possible in real data.
+- **Unresolved signal:** a possible years × PA interaction was found but not modelled.
 - **Precision:** few obese participants had high activity scores, so the ORs at high PA are imprecise.
 - **Measurement:** activity and depression would be self-reported in practice, with
   measurement error.
@@ -683,20 +729,38 @@ why the Assess step and a sensitivity fit are part of the workflow.
 # Conclusion
 
 Higher physical activity was associated with lower odds of depression **only among non-obese
-working adults** (OR 0.79 per point). Among obese adults there was no association (OR 1.05).
-Obesity therefore **modified** the effect of physical activity (interaction p = 0.015). The
-excess odds of depression associated with obesity grew with activity level, from none at low
+working adults** (OR 0.79 per point). Among obese adults there was no evidence of an association
+(OR 1.05). Obesity therefore **modified** the association between physical activity and depression
+(interaction p = 0.015). The
+excess odds of depression associated with obesity was larger at higher activity levels, from almost none at low
 activity to more than fivefold at high activity. Longer working life showed a modest,
-borderline association (OR 1.34 per 10 years). These findings were robust to the removal of
-influential observations.
+borderline association (OR 1.34 per 10 years). The main findings held when the
+influential observations were removed. As the data are simulated and cross-sectional in design,
+they illustrate the method and do not show cause and effect.
+
+# Use of generative AI {.unnumbered}
+
+The assignment asks for the data to be generated with a generative AI tool. This project used
+**Claude (Anthropic), through Claude Code**, and its use went beyond data generation. The tool
+drafted the simulation code, the analysis scripts, the text of this report and the
+interpretation. It also searched for the background literature and checked references 1–5 and 11
+against their PubMed records. The group chose the simulation design options and directed each
+step, and is responsible for the submitted work. The working instructions given to the tool
+(`CLAUDE.md`) and the decisions log (`IMPLEMENTATION.md`) are in the GitHub repository.
 
 # References {.unnumbered}
 
-1. Hosmer DW, Lemeshow S, Sturdivant RX. *Applied Logistic Regression*. 3rd ed. Hoboken (NJ): Wiley; 2013.
-2. Musa KI. *Logistic Regression — Notes and Practicals*. DrPH Multivariable Course, Universiti Sains Malaysia; 2023.
-3. R Core Team. *R: A Language and Environment for Statistical Computing*. Vienna: R Foundation for Statistical Computing; 2026.
-4. Wickham H, et al. Welcome to the tidyverse. *Journal of Open Source Software*. 2019;4(43):1686.
-5. Sjoberg DD, Whiting K, Curry M, Lavery JA, Larmarange J. Reproducible summary tables with the gtsummary package. *The R Journal*. 2021;13(1):570–80.
+1. Schuch FB, Vancampfort D, Firth J, Rosenbaum S, Ward PB, Silva ES, et al. Physical activity and incident depression: a meta-analysis of prospective cohort studies. *American Journal of Psychiatry*. 2018;175(7):631–48. <https://doi.org/10.1176/appi.ajp.2018.17111194>
+2. Pearce M, Garcia L, Abbas A, Strain T, Schuch FB, Golubic R, et al. Association between physical activity and risk of depression: a systematic review and meta-analysis. *JAMA Psychiatry*. 2022;79(6):550–9. <https://doi.org/10.1001/jamapsychiatry.2022.0609>
+3. Luppino FS, de Wit LM, Bouvy PF, Stijnen T, Cuijpers P, Penninx BW, et al. Overweight, obesity, and depression: a systematic review and meta-analysis of longitudinal studies. *Archives of General Psychiatry*. 2010;67(3):220–9. <https://doi.org/10.1001/archgenpsychiatry.2010.2>
+4. Theorell T, Hammarström A, Aronsson G, Träskman Bendz L, Grape T, Hogstedt C, et al. A systematic review including meta-analysis of work environment and depressive symptoms. *BMC Public Health*. 2015;15:738. <https://doi.org/10.1186/s12889-015-1954-4>
+5. Rutherford ER, Vandelanotte C, Chapman J, To QG. Associations between depression, domain-specific physical activity, and BMI among US adults: NHANES 2011–2014 cross-sectional data. *BMC Public Health*. 2022;22(1):1618. <https://doi.org/10.1186/s12889-022-14037-4>
+6. R Core Team. *R: A Language and Environment for Statistical Computing*. Vienna: R Foundation for Statistical Computing; 2026.
+7. Wickham H, et al. Welcome to the tidyverse. *Journal of Open Source Software*. 2019;4(43):1686.
+8. Sjoberg DD, Whiting K, Curry M, Lavery JA, Larmarange J. Reproducible summary tables with the gtsummary package. *The R Journal*. 2021;13(1):570–80.
+9. Musa KI. *Logistic Regression — Notes and Practicals*. DrPH Multivariable Course, Universiti Sains Malaysia; 2023.
+10. Hosmer DW, Lemeshow S, Sturdivant RX. *Applied Logistic Regression*. 3rd ed. Hoboken (NJ): Wiley; 2013.
+11. Peduzzi P, Concato J, Kemper E, Holford TR, Feinstein AR. A simulation study of the number of events per variable in logistic regression analysis. *Journal of Clinical Epidemiology*. 1996;49(12):1373–9. <https://doi.org/10.1016/S0895-4356(96)00236-3>
 
 # Session information {.unnumbered}
 

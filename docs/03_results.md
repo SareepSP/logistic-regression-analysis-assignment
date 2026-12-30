@@ -65,8 +65,9 @@ Overall, **119 of 400 (29.8%)** were depressed and **114 (28.5%)** were obese.
 | >6–8 | 72 | 13.9 | 25 | 44.0 |
 | >8–10 | 29 | 17.2 | 7 | 28.6 |
 
-In non-obese people the % depressed falls as PA rises. In obese people it stays at about
-40–49% up to PA = 8. The top group has only 7 obese people.
+In non-obese people the % depressed falls as PA rises. In obese people it is about
+39–49% up to PA = 8. The top group is an exception (28.6%), but it is only 2 of 7 people
+(exact 95% CI 4–71%).
 
 ### Correlations (`explore_correlation_matrix.png`)
 
@@ -78,7 +79,9 @@ In non-obese people the % depressed falls as PA rises. In obese people it stays 
 
 ### Flags raised in Explore (listed, not acted on; `explore_flags.csv`)
 
-No value was an outlier by the 1.5 × IQR rule. Nine rows were flagged for unusual combinations
+Applied to the whole sample, the 1.5 × IQR rule flagged no outliers. Applied within depression
+groups, as in the box plots, it flags one: id 100 (39.2 years, not depressed), already listed
+below. Nine rows were flagged for unusual combinations
 or boundary values:
 
 | id | Depression | Years | PA | Obesity | Reason flagged |

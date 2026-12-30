@@ -221,8 +221,12 @@ recheck <- imap_dfr(fits, \(m, nm) {
   base <- m   # m$data already holds the rows used in this fit
   m_ywpa <- update(base, . ~ . + years_working:phys_activity)
   m_bt   <- update(base, . ~ . + I(years_working * log(years_working)))
+  ywpa <- summary(m_ywpa)$coefficients["years_working:phys_activity", ]
+  bt   <- summary(m_bt)$coefficients["I(years_working * log(years_working))", ]
   tibble(fit = nm,
+         years_x_pa_b = ywpa[["Estimate"]], years_x_pa_se = ywpa[["Std. Error"]],
          years_x_pa_p = anova(base, m_ywpa, test = "LRT")$`Pr(>Chi)`[2],
+         box_tidwell_years_b = bt[["Estimate"]], box_tidwell_years_se = bt[["Std. Error"]],
          box_tidwell_years_p = anova(base, m_bt, test = "LRT")$`Pr(>Chi)`[2],
          hl_p = ResourceSelection::hoslem.test(base$y, fitted(base), g = 10)$p.value)
 })

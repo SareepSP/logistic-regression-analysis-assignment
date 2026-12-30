@@ -84,4 +84,6 @@ brief each piece satisfies.
 | 2026-12-21 | Assess found but did NOT act on: years × PA interaction (LR p = 0.007) and Box–Tidwell signal for years (p = 0.03). To be discussed in Step 3, not added to the model. |
 | 2026-12-21 | Present: final model = Model 2 on all 400 rows. Primary sensitivity fit = without the top 5 by Cook's D (all flagged in Explore before modelling). The "without 13" fit is an upper bound only. |
 | 2026-12-21 | Present: years × PA and the years non-linearity are no longer significant once the top 5 are removed → not added to the model. |
+| 2026-12-30 | Revision after review. Corrects the entry above: without the top 5, years × PA is weaker and borderline (b −0.018 → −0.015, p 0.007 → 0.054), not absent. It stays out of the model because it was not pre-specified; reported as exploratory. |
+| 2026-12-30 | Revision after review: associational wording throughout, literature background with citations, AI-use statement, IQR rule scope stated, clipped plot labels fixed. No change to data, models or estimates. |
 | 2026-12-21 | Reason: PA = main exposure, obesity = exposure + effect modifier, years_working = covariate/confounder. Two-sided tests, α = 0.05. If interaction significant → Model 2 with stratum-specific ORs. |

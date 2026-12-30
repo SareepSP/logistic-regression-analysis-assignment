@@ -75,7 +75,7 @@ seeing the data, so the known simulation truth is not used here.
 | # | Null hypothesis (H₀) | Alternative hypothesis (H₁) | Test |
 |---|---|---|---|
 | H1 | Years of working is not associated with depression (OR = 1), adjusting for PA and obesity | Years of working is associated with depression (OR ≠ 1). Expected direction: OR > 1 | Wald test, Model 1 |
-| H2 | Physical activity is not associated with depression (OR = 1), adjusting for the others | Physical activity is associated with depression (OR ≠ 1). Expected direction: OR < 1 (protective) | Wald test, Model 1 |
+| H2 | Physical activity is not associated with depression (OR = 1), adjusting for the others | Physical activity is associated with depression (OR ≠ 1). Expected direction: OR < 1 (inverse association) | Wald test, Model 1 |
 | H3 | Obesity is not associated with depression (OR = 1), adjusting for the others | Obese people have different odds of depression (OR ≠ 1). Expected direction: OR > 1 | Wald test, Model 1 |
 | H4 | The association between PA and depression is the same in obese and non-obese people (interaction β = 0) | The association differs by obesity status (β ≠ 0) | Wald test of `phys_activity:obesity`, and likelihood-ratio test of Model 2 vs Model 1 |
 

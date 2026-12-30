@@ -18,9 +18,10 @@ See `IMPLEMENTATION.md` for the plan and `CLAUDE.md` for conventions.
 ## Main finding
 
 Physical activity was associated with lower odds of depression only in non-obese adults
-(OR 0.79 per point, 95% CI 0.69–0.92). In obese adults there was no association
-(OR 1.05, 95% CI 0.88–1.25). The interaction was significant (LR test p = 0.015), and the
-finding was robust to removing influential observations.
+(OR 0.79 per point, 95% CI 0.69–0.92). In obese adults there was no evidence of an
+association (OR 1.05, 95% CI 0.88–1.25). The interaction was significant (LR test p = 0.015), and
+this finding held when influential observations were removed. The data are simulated and
+cross-sectional in design, so these are associations, not causes.
 
 ## Repository structure
 
@@ -52,6 +53,15 @@ quarto::quarto_render("report.qmd")    # or in a terminal: quarto render report.
 
 Packages: tidyverse, here, janitor, broom, broom.helpers, gtsummary, gt, patchwork,
 corrplot, car, ResourceSelection, pROC, mgcv, ggrepel. Exact versions are in `manifest.json`.
+
+## Use of generative AI
+
+The assignment asks for data generation with a generative AI tool. This project used **Claude
+(Anthropic), through Claude Code**, and its use went beyond data generation: the tool drafted the
+simulation code, the analysis scripts, the report text and the interpretation, and searched for
+the background literature. The group chose the simulation design options and directed each step,
+and is responsible for the submitted work. `CLAUDE.md` holds the working instructions given to
+the tool, and `IMPLEMENTATION.md` holds the decisions log.
 
 ## Data generation
 
@@ -86,23 +96,24 @@ logit P(depressed) = β0 + β1·years_working + β2·phys_activity + β3·obesit
 | Term | True β | exp(β) | Why this value |
 |---|---|---|---|
 | Intercept β0 | 0.20 | 1.22 (odds) | Tuned by pre-simulation so that about 30% are depressed (realised: 29.8%). |
-| years_working β1 | 0.04 | **1.04 per year**; 1.49 per 10 years | Longer exposure to work stress and burnout gives a small, steady rise in risk. |
-| phys_activity β2 | −0.40 | **0.67 per point** (non-obese) | Exercise protects against depression: each extra point cuts the odds by about a third in non-obese people. |
+| years_working β1 | 0.04 | **1.04 per year**; 1.49 per 10 years | Assumed small, steady positive association (longer exposure to work stress). |
+| phys_activity β2 | −0.40 | **0.67 per point** (non-obese) | Assumed inverse association: each extra point goes with about one-third lower odds in non-obese people. |
 | obesity β3 | −0.80 | 0.45 | The obese vs non-obese contrast **at phys_activity = 0**. This is an extrapolation (almost nobody scores 0), so it should not be read alone; see the table below. |
-| phys_activity × obesity β4 | +0.37 | **1.45** (ratio of ORs) | Effect modification: the protective effect of activity almost vanishes in obese people (for example, weight stigma and other drivers of mood dominate). Made large enough to be detected: about 84% power at n = 400 in 1,000 pre-simulations. |
+| phys_activity × obesity β4 | +0.37 | **1.45** (ratio of ORs) | Assumed effect modification: almost no activity–depression association in obese people. Made large enough to be detected: about 84% power at n = 400 in 1,000 pre-simulations. |
 
 **Expected odds ratios that a reader will actually interpret:**
 
 | Quantity | Calculation | Expected OR |
 |---|---|---|
 | +1 PA point, not obese | exp(β2) | 0.67 |
-| +1 PA point, obese | exp(β2 + β4) = exp(−0.03) | 0.97 (≈ no effect) |
+| +1 PA point, obese | exp(β2 + β4) = exp(−0.03) | 0.97 (≈ no association) |
 | Obese vs not obese, PA = 2 | exp(β3 + 2β4) | 0.94 |
 | Obese vs not obese, PA = 5 | exp(β3 + 5β4) | 2.86 |
 | Obese vs not obese, PA = 8 | exp(β3 + 8β4) | 8.67 |
 | +10 years worked | exp(10β1) | 1.49 |
 
-So obesity matters most among active people, because activity protects only the non-obese.
+So, by design, the obesity–depression association is strongest among active people, because the
+inverse activity–depression association exists only in the non-obese.
 A main-effects-only model (Model 1) will average the two PA slopes, giving an OR between
 0.67 and 0.97, and will hide this pattern.
 

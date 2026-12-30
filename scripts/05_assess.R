@@ -22,6 +22,7 @@ library(ResourceSelection) # hoslem.test()
 library(pROC)              # roc(), auc()
 library(mgcv)              # gam() smooth check of linearity
 library(patchwork)
+library(ggrepel)           # non-overlapping id labels
 
 dat <- readRDS(here("data", "processed", "depression_clean.rds"))
 m1  <- readRDS(here("outputs", "models", "model1.rds"))
@@ -270,16 +271,19 @@ p_idx <- (
   ggplot(infl, aes(id, .std.resid)) + geom_point(alpha = .5) +
     geom_hline(yintercept = c(-2, 2), linetype = 2, colour = "red") +
     geom_text(data = lab, aes(label = id), vjust = -.6, size = 3) +
+    scale_y_continuous(expand = expansion(mult = c(.05, .15))) +   # room for the id labels
     labs(x = "id", y = "Std. deviance residual")
 ) / (
   ggplot(infl, aes(id, .hat)) + geom_point(alpha = .5) +
     geom_hline(yintercept = cut$hat, linetype = 2, colour = "red") +
     geom_text(data = lab, aes(label = id), vjust = -.6, size = 3) +
+    scale_y_continuous(expand = expansion(mult = c(.05, .15))) +   # room for the id labels
     labs(x = "id", y = "Leverage (hat)")
 ) / (
   ggplot(infl, aes(id, .cooksd)) + geom_segment(aes(xend = id, yend = 0), alpha = .5) +
     geom_hline(yintercept = cut$cooks, linetype = 2, colour = "red") +
     geom_text(data = lab, aes(label = id), vjust = -.6, size = 3) +
+    scale_y_continuous(expand = expansion(mult = c(.05, .15))) +   # room for the id labels
     labs(x = "id", y = "Cook's distance")
 )
 save_fig(p_idx, "assess_influence_index_plots", w = 9, h = 9)
@@ -300,7 +304,9 @@ p_dfb <- infl |>
   ggplot(aes(id, dfbetas)) +
   geom_point(alpha = .4, size = .8) +
   geom_hline(yintercept = c(-1, 1) * cut$dfbetas, linetype = 2, colour = "red") +
-  geom_text(data = \(d) filter(d, abs(dfbetas) > 0.3), aes(label = id), size = 2.8, vjust = -.6) +
+  ggrepel::geom_text_repel(data = \(d) filter(d, abs(dfbetas) > 0.3), aes(label = id),
+                           size = 2.8, seed = 2026) +
+  scale_y_continuous(expand = expansion(mult = c(.05, .12))) +
   facet_wrap(~ coefficient) +
   labs(x = "id", y = "DFBETAS")
 save_fig(p_dfb, "assess_dfbetas", w = 10, h = 6)
